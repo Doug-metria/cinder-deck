@@ -1,0 +1,16 @@
+node_modules/
+dist/
+chaves.json
+*.log
+*.exe
+*.zip
+*.mp4
+*.webm
+.env*
+.DS_Store
+Thumbs.db
+tmp/
+coverage/
+!docs/
+!docs/screenshots/*.png
+!docs/media/*.gif

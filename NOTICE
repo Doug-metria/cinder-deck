@@ -1,0 +1,6 @@
+Cinder Deck (Clean-Room Security-Hardened Build)
+Copyright 2026
+
+Este projeto inclui módulos e arquitetura derivados de:
+- Taiga Launcher for Steam (Licenciado sob Apache License 2.0, Copyright GabrielTaiga)
+- Resolução de módulos Webpack do cliente Steam inspirada em NativeGameLink (MIT) e Millennium (MIT).

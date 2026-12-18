@@ -1,0 +1,83 @@
+{
+  "name": "cinder-deck",
+  "version": "4.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev:service": "node server.mjs",
+    "build:dir": "electron-builder --win dir --x64",
+    "build:installer": "node installer/build-gamer-installer.mjs",
+    "build:nsis": "electron-builder --win nsis --x64"
+  },
+  "main": "desktop/main.cjs",
+  "productName": "Cinder Deck",
+  "description": "Cinder Deck, jogos de emulador, de PC e ports de console na Biblioteca Steam",
+  "cinderDiscord": "1578910451725500489",
+  "build": {
+    "appId": "com.cinderdeck.launcher",
+    "productName": "Cinder Deck",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "server.mjs",
+      "package.json",
+      "README.md",
+      "LICENSE",
+      "NOTICE",
+      "THIRD-PARTY-NOTICES.md",
+      "desktop/**/*",
+      "lib/**/*",
+      "web/**/*",
+      "steam/**/*",
+      "locales/**/*",
+      "assets/**/*",
+      "windows/**/*",
+      "licenses/**/*",
+      "!**/node_modules/**",
+      "!videos/**",
+      "!tests/**",
+      "!reference/**",
+      "!dist/**",
+      "!installer/**",
+      "!chaves.json",
+      "!chaves.example.json",
+      "!Aguiar Launcher.exe",
+      "!Cinder Deck.exe",
+      "!Iniciar.bat"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "desktop/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Cinder Deck",
+      "installerIcon": "desktop/icon.ico",
+      "uninstallerIcon": "desktop/icon.ico",
+      "installerHeaderIcon": "desktop/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Cinder Deck Setup ${version}.exe"
+    }
+  },
+  "author": "Cinder Deck",
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.18.0"
+  }
+}
