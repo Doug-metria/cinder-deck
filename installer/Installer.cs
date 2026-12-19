@@ -24,7 +24,7 @@ namespace CinderDeckSetup
     public class InstallerProgram
     {
         public const string APP_NAME = "Cinder Deck";
-        public const string APP_VERSION = "4.0.0";
+        public const string APP_VERSION = "4.0.1";
         public const string MAGIC = "CDZIP001";
 
         [STAThread]

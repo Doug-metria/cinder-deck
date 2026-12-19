@@ -2,13 +2,13 @@
 
 <img src="web/logo.png" alt="Cinder Deck" width="110" />
 
-# Cinder Deck `v4.0.0`
+# Cinder Deck `v4.0.1`
 
 **Launcher desktop unificado, 100% local e focado em privacidade** para reunir jogos de **PC, Steam, Epic, GOG, Xbox e Emuladores** em um só lugar — com visual **Ember Edition**, **conquistas automáticas multiplataforma**, **integração nativa na Biblioteca Steam**, **PCGamingWiki**, **Tradutor/Patcher PT-BR de ROMs**, **Estúdio de Reviews**, **Tier Lists** e **Perfil Gamer**.
 
 <p>
   <a href="https://github.com/Doug-metria/cinder-deck/releases/latest">
-    <img src="https://img.shields.io/badge/Versão-v4.0.0%20Ember%20Edition-f97316?style=for-the-badge" alt="Versão v4.0.0" />
+    <img src="https://img.shields.io/badge/Versão-v4.0.1%20Ember%20Edition-f97316?style=for-the-badge" alt="Versão v4.0.1" />
   </a>
   <img src="https://img.shields.io/badge/Plataforma-Windows%2010%20%2F%2011%20x64-1e293b?style=for-the-badge&logo=windows" alt="Windows 10/11 x64" />
   <img src="https://img.shields.io/badge/Privacidade-100%25%20Local%20%26%20Sem%20Telemetria-16a34a?style=for-the-badge" alt="100% Local" />
@@ -18,7 +18,7 @@
 </p>
 
 <h3>
-  <a href="https://github.com/Doug-metria/cinder-deck/releases/download/v4.0.0/Cinder.Deck.Setup.4.0.0.exe">⬇️ Baixar Instalador Windows (Cinder Deck Setup 4.0.0.exe)</a>
+  <a href="https://github.com/Doug-metria/cinder-deck/releases/download/v4.0.1/Cinder.Deck.Setup.4.0.1.exe">⬇️ Baixar Instalador Windows (Cinder Deck Setup 4.0.1.exe)</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/Doug-metria/cinder-deck/releases/download/v4.0.0/Cinder-Deck-4.0.0-Demo.mp4">🎥 Assistir Demonstração Completa em HD (MP4)</a>
 </h3>
@@ -169,7 +169,7 @@ Em **Configurações (⚙️) → Conquistas**, o Cinder Deck centraliza todos o
 
 Diferente de atalhos comuns que deixam uma página vazia na Steam, o Cinder Deck possui **injetor próprio (CEF DevTools, compatível com a arquitetura Vite da Steam 2026)** para transformar jogos fora da Steam e emuladores em páginas completas e idênticas às nativas:
 
-| Recurso na Página do Jogo da Steam | Atalho comum | Com Cinder Deck 4.0.0 |
+| Recurso na Página do Jogo da Steam | Atalho comum | Com Cinder Deck 4.0.1 |
 | :--- | :---: | :---: |
 | **Barra de Links Completa** (`Loja · DLC · Comunidade · Loja de Pontos · Oficina · Discussões · Guias · Suporte · Conquistas`) | ❌ | ✅ |
 | **Barra Jogar (PlayBar)** com botão **CONQUISTAS**, progresso real e botão `(i)` alinhados | ❌ | ✅ |
@@ -210,7 +210,7 @@ A aba **Estatísticas** unifica dados da coleção Cinder, Steam e Xbox PC em um
 ### Para usuários (Windows 10 / Windows 11 x64)
 
 1. Baixe o instalador oficial na seção Releases:
-   👉 **[Cinder Deck Setup 4.0.0.exe](https://github.com/Doug-metria/cinder-deck/releases/download/v4.0.0/Cinder.Deck.Setup.4.0.0.exe)**
+   👉 **[Cinder Deck Setup 4.0.1.exe](https://github.com/Doug-metria/cinder-deck/releases/download/v4.0.1/Cinder.Deck.Setup.4.0.1.exe)**
 2. Execute o instalador e abra o **Cinder Deck**.
 
 ### Para desenvolvedores (rodar ou compilar do código-fonte)

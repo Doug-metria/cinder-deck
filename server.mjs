@@ -89,7 +89,7 @@ import {listGameScreenshots,resolveScreenshotFile,addManualScreenshots,deleteMan
 import {loadStandaloneReviews,saveStandaloneReviews,sanitizeReviewPayload,searchAnyGame,fetchReviewGameDetails,fetchPreviewImage} from './lib/standalone-reviews.mjs';
 import {loadTierLists,saveTierLists,sanitizeTierList} from './lib/tier-lists.mjs';
 import {loadGamerProfile,saveGamerProfile,importImageToArt} from './lib/gamer-profile.mjs';
-export const VERSION='4.0.0';
+export const VERSION='4.0.1';
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 export function pickSystemLanguage(list){const first=(Array.isArray(list)?list:[list]).map(x=>String(x||'').trim().toLowerCase()).find(Boolean);if(!first)return 'pt-BR';const base=first.split(/[-_]/)[0];return base==='pt'?'pt-BR':['es','fr','de','en'].includes(base)?base:'en';}
 export function createApp({dataDir=defaultDataDir(),port=48767,desktopMode=false,picker=win.pick,openExternal=null,launcherExecutable=null,clearLoginSession=null,onLanguageChange=null,onStartupChange=null,systemLanguages=null,brandFetch=null,xboxLogin=null,readShortcut=null,fileIcon=null,installedRegQuery=null,onAchievementUnlocked=null,onOpenManager=null,startInjector=false,injectorOptions={},onSteamNeedsIntegration=null,epicLogin=null,pageFetch=null,secretBox=null,psnLogin=null,onApplyUpdate=null,imageThumb=null,imageCompress=null,heroFromCover=null,iconResize=null,imageValidate=null,imageConvert=null,demoExecutable=process.execPath,providersFactory=(cfg,dir)=>new Providers(cfg,dir,{convertImage:imageConvert,compressImage:imageCompress,heroFromCover,defaultServer:(()=>{try{return String(JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8')).taigaServer||'');}catch{return '';}})()})}={}){
@@ -813,12 +813,14 @@ export function createApp({dataDir=defaultDataDir(),port=48767,desktopMode=false
  const collectSessions=()=>{if(closed)return;try{updatePresence();}catch{}try{sessions.recover();for(const record of sessions.records())if(record.status!=='running'&&!queue.jobs.some(j=>j.key==='session:'+record.id))queue.add('refresh-achievements',{uuid:record.uuid,gameId:record.gameId,sessionId:record.id,account:record.account},'session:'+record.id);}catch(error){log('sessions',error.message);}};
  const sessionTimer=setInterval(collectSessions,3000);sessionTimer.unref();
  const server=http.createServer(async(req,res)=>{
-  const origin=req.headers.origin||'',local=`http://127.0.0.1:${port}`,secSite=String(req.headers['sec-fetch-site']||'').toLowerCase();
+  const origin=req.headers.origin||'',referer=String(req.headers.referer||''),local=`http://127.0.0.1:${port}`,secSite=String(req.headers['sec-fetch-site']||'').toLowerCase(),reqPath=String(req.url||'').split('?')[0];
   if(![`127.0.0.1:${port}`,`localhost:${port}`].includes(req.headers.host)){res.writeHead(403);return res.end();}
-  if(secSite==='cross-site'&&origin!=='https://steamloopback.host'){res.writeHead(403);return res.end();}
+  const steamAsset=req.method==='GET'&&!origin&&referer.startsWith('https://steamloopback.host/')&&(/^\/art\/[a-f0-9]+\.(?:png|jpe?g|ico|webp)$/i.test(reqPath)||/^\/assets\/[a-z0-9._-]+\.(?:png|jpe?g|webp|svg)$/i.test(reqPath));
+  if(secSite==='cross-site'&&origin!=='https://steamloopback.host'&&!steamAsset){res.writeHead(403);return res.end();}
   const allowed=!origin||origin===local||origin===`http://localhost:${port}`||origin==='https://steamloopback.host';
   if(!allowed){res.writeHead(403);return res.end();}
   if(origin){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');}
+  if(steamAsset)res.setHeader('Cross-Origin-Resource-Policy','cross-origin');
   res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type');res.setHeader('Access-Control-Allow-Methods','GET, POST, OPTIONS');res.setHeader('Access-Control-Allow-Private-Network','true');res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
   if(req.method==='OPTIONS'){res.writeHead(204);return res.end();}
   const url=new URL(req.url,local),route=url.pathname;
