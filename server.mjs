@@ -89,7 +89,7 @@ import {listGameScreenshots,resolveScreenshotFile,addManualScreenshots,deleteMan
 import {loadStandaloneReviews,saveStandaloneReviews,sanitizeReviewPayload,searchAnyGame,fetchReviewGameDetails,fetchPreviewImage} from './lib/standalone-reviews.mjs';
 import {loadTierLists,saveTierLists,sanitizeTierList} from './lib/tier-lists.mjs';
 import {loadGamerProfile,saveGamerProfile,importImageToArt} from './lib/gamer-profile.mjs';
-export const VERSION='4.0.4';
+export const VERSION='4.0.5';
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 export function pickSystemLanguage(list){const first=(Array.isArray(list)?list:[list]).map(x=>String(x||'').trim().toLowerCase()).find(Boolean);if(!first)return 'pt-BR';const base=first.split(/[-_]/)[0];return base==='pt'?'pt-BR':['es','fr','de','en'].includes(base)?base:'en';}
 export function createApp({dataDir=defaultDataDir(),port=48767,desktopMode=false,picker=win.pick,openExternal=null,launcherExecutable=null,clearLoginSession=null,onLanguageChange=null,onStartupChange=null,systemLanguages=null,brandFetch=null,xboxLogin=null,readShortcut=null,fileIcon=null,installedRegQuery=null,onAchievementUnlocked=null,onOpenManager=null,startInjector=false,injectorOptions={},onSteamNeedsIntegration=null,epicLogin=null,pageFetch=null,secretBox=null,psnLogin=null,onApplyUpdate=null,imageThumb=null,imageCompress=null,heroFromCover=null,iconResize=null,imageValidate=null,imageConvert=null,demoExecutable=process.execPath,providersFactory=(cfg,dir)=>new Providers(cfg,dir,{convertImage:imageConvert,compressImage:imageCompress,heroFromCover,defaultServer:(()=>{try{return String(JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8')).taigaServer||'');}catch{return '';}})()})}={}){
